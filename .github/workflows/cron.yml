@@ -1,0 +1,22 @@
+name: FB Auto Listing - كل 30 دقيقة
+
+on:
+  schedule:
+    - cron: '0,30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run-listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: تشغيل السكربتين عبر Cloudflare Worker
+        run: |
+          echo "=== جاري تشغيل السكربتين ==="
+          
+          RESPONSE=$(curl -s --max-time 60 \
+            "https://rough-wave-b313.ahmedgadelsafwa.workers.dev/?secret=${{ secrets.WORKER_SECRET }}")
+          
+          echo "=== النتيجة ==="
+          echo $RESPONSE
